@@ -1,0 +1,460 @@
+:root {
+  --bg: #FAF9F5;
+  --ink: #191918;
+  --ink-secondary: #3A3936;
+  --muted: #6E6D68;
+  --rule: #E5E3DC;
+  --accent: #9A4628;
+  --column-width: 640px;
+  --font-serif: "Newsreader", "Noto Serif SC", Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+.page-frame {
+  width: 100%;
+  max-width: calc(var(--column-width) + 3rem);
+  margin: 0 auto;
+  padding: 3.25rem 1.5rem 4rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 3.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.site-title:hover,
+.site-title:focus-visible {
+  color: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 1.4rem;
+}
+
+.nav-link {
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  padding-bottom: 0.12rem;
+  border-bottom: 1px solid transparent;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--accent);
+}
+
+.nav-link.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* Main Reading Column */
+.content-column {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--column-width);
+  margin: 0 auto;
+}
+
+/* Epigraph */
+.epigraph {
+  margin: 0 0 2.4rem;
+  padding: 0 0 1.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.epigraph p {
+  margin: 0;
+  font-style: italic;
+  font-size: 1.06rem;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+/* Prose */
+p {
+  margin: 0 0 1.35rem;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Manifesto Intro */
+.manifesto-prose {
+  margin-bottom: 3.2rem;
+}
+
+.manifesto-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Sections */
+.ledger-section {
+  margin-top: 2.9rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.section-heading {
+  margin: 0 0 1.45rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Ledger Lists (Treatises & Archive) */
+.ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ledger-item {
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-item:first-child {
+  padding-top: 0;
+}
+
+.ledger-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  column-gap: 1.5rem;
+}
+
+.ledger-title-link {
+  font-size: 1.03rem;
+  font-weight: 450;
+  line-height: 1.48;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ledger-title-link:hover,
+.ledger-title-link:focus-visible {
+  color: var(--accent);
+}
+
+.ledger-title-static {
+  font-size: 1.01rem;
+  font-weight: 450;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.ledger-meta {
+  font-size: 0.84rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: oldstyle-nums;
+}
+
+.ledger-summary {
+  margin: 0.4rem 0 0;
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.ledger-venue {
+  margin: 0.25rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Treatise Article View */
+.return-link {
+  display: inline-block;
+  margin-bottom: 2.2rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.return-link:hover,
+.return-link:focus-visible {
+  color: var(--accent);
+}
+
+.treatise-header {
+  margin-bottom: 2.3rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.treatise-kicker {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.treatise-title {
+  margin: 0 0 0.85rem;
+  font-size: 1.68rem;
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.treatise-subtitle {
+  margin: 0 0 1rem;
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.treatise-byline {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.treatise-body h2 {
+  margin: 2.5rem 0 0.95rem;
+  font-size: 1.16rem;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.treatise-body h3 {
+  margin: 1.9rem 0 0.7rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+.treatise-body blockquote {
+  margin: 1.75rem 0;
+  padding: 0.15rem 0 0.15rem 1.35rem;
+  border-left: 1.5px solid var(--muted);
+  color: var(--ink-secondary);
+  font-style: italic;
+}
+
+.treatise-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.treatise-body ol,
+.treatise-body ul {
+  margin: 0 0 1.45rem;
+  padding-left: 1.4rem;
+}
+
+.treatise-body li {
+  margin-bottom: 0.55rem;
+}
+
+.treatise-endmatter {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.treatise-stamp {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* KaTeX integration */
+.katex {
+  font-size: 0.96em;
+  color: var(--ink);
+}
+
+.katex-display {
+  margin: 1.65rem 0;
+  padding: 0.2rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.katex-display > .katex {
+  font-size: 0.98em;
+}
+
+/* Archive / Treatises standalone page headers */
+.page-intro {
+  margin-bottom: 2.2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.page-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.48rem;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+}
+
+.page-lead {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.archive-abstract {
+  margin: 0.55rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* Footer */
+.site-footer {
+  width: 100%;
+  max-width: var(--column-width);
+  margin: 4.5rem auto 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--accent);
+}
+
+.footer-sep {
+  color: var(--rule);
+}
+
+.footer-identity {
+  color: var(--muted);
+}
+
+.noscript-notice {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  html {
+    font-size: 17.25px;
+  }
+
+  .page-frame {
+    padding: 2rem 1.2rem 3rem;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 2.3rem;
+  }
+
+  .ledger-row {
+    grid-template-columns: 1fr;
+    row-gap: 0.2rem;
+  }
+
+  .treatise-title {
+    font-size: 1.42rem;
+  }
+}
