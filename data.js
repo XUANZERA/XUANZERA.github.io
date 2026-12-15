@@ -25,7 +25,7 @@ window.SITE_DATA = {
     {
       "slug": "2-money",
       "series": "REF",
-      "code": "1",
+      "code": "2",
       "date": "",
       "title": "How to be wealthy?",
       "subtitle": "",

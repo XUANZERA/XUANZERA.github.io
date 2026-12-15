@@ -1,9 +1,9 @@
 ---
 slug: 2-money
 series: REF
-code: 1
+code: 2
 date: ""
-order: 1
+order: 2
 title: "How to be wealthy?"
 subtitle: ""
 summary: ""
