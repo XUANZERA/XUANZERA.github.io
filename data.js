@@ -3,14 +3,13 @@ window.SITE_DATA = {
   "site": {
     "title": "Zixuan Liang",
     "epigraph": "",
-    "manifesto": [],
+    "intro": [],
     "footer": {
       "github": "https://github.com/XUANZERA",
       "email": "718236925@qq.com",
       "identity": "Zixuan Liang · 梁子轩"
     }
   },
-  "treatises": [],
-  "lexicon": [],
-  "archive": []
+  "entries": [],
+  "lexicon": []
 };

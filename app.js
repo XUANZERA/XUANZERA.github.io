@@ -1,19 +1,16 @@
 (function () {
   "use strict";
 
-  var data = window.SITE_DATA || { site: {}, treatises: [], lexicon: [], archive: [] };
+  var data = window.SITE_DATA || { site: {}, entries: [], lexicon: [] };
   var SITE = data.site || {};
-  var ENTRIES = data.treatises || [];
+  var ENTRIES = data.entries || data.treatises || [];
   var LEXICON = data.lexicon || [];
-  var ARCHIVE = data.archive || [];
 
-  var TREATISES = ENTRIES.filter(function (item) {
-    return (item.series || "TECH") === "TECH";
-  });
-
-  var CODEX_ENTRIES = ENTRIES.filter(function (item) {
-    return item.series === "REF" || item.series === "EPI" || item.series === "ACU";
-  });
+  var SERIES_TITLES = {
+    REF: "REF · 思想录",
+    EPI: "EPI · 读书录",
+    ACU: "ACU · 音乐录"
+  };
 
   var appEl = document.getElementById("app");
   var navLinks = document.querySelectorAll(".nav-link");
@@ -53,46 +50,28 @@
     }
   }
 
-  function buildTreatiseListHTML(list, includeSummaries, useCodexCode) {
+  function buildEntryListHTML(list) {
     if (!list || !list.length) {
-      return '<li class="ledger-item"><span class="ledger-meta">—</span></li>';
+      return "";
     }
     return list
-      .map(function (t) {
-        var summaryHTML =
-          includeSummaries && t.summary
-            ? '<p class="ledger-summary">' + escapeHTML(t.summary) + "</p>"
-            : "";
-        if (useCodexCode) {
-          return (
-            '<li class="ledger-item">' +
-            '  <div class="ledger-row-codex">' +
-            '    <span class="ledger-code">' +
-            escapeHTML(t.code || t.series) +
-            "</span>" +
-            '    <a href="#/treatise/' +
-            encodeURIComponent(t.slug) +
-            '" class="ledger-title-link">' +
-            escapeHTML(t.title) +
-            "</a>" +
-            '    <span class="ledger-meta">' +
-            escapeHTML(t.date) +
-            "</span>" +
-            "  </div>" +
-            summaryHTML +
-            "</li>"
-          );
-        }
+      .map(function (item) {
+        var summaryHTML = item.summary
+          ? '<p class="ledger-summary">' + escapeHTML(item.summary) + "</p>"
+          : "";
         return (
           '<li class="ledger-item">' +
-          '  <div class="ledger-row">' +
-          '    <a href="#/treatise/' +
-          encodeURIComponent(t.slug) +
+          '  <div class="ledger-row-codex">' +
+          '    <span class="ledger-code">' +
+          escapeHTML(item.code || item.series || "") +
+          "</span>" +
+          '    <a href="#/note/' +
+          encodeURIComponent(item.slug) +
           '" class="ledger-title-link">' +
-          escapeHTML(t.title) +
+          escapeHTML(item.title) +
           "</a>" +
           '    <span class="ledger-meta">' +
-          escapeHTML(t.date) +
+          escapeHTML(item.date || "") +
           "</span>" +
           "  </div>" +
           summaryHTML +
@@ -102,302 +81,178 @@
       .join("");
   }
 
-  function buildArchiveListHTML(includeNotes) {
-    if (!ARCHIVE || !ARCHIVE.length) {
-      return '<li class="ledger-item"><span class="ledger-meta">—</span></li>';
-    }
-    return ARCHIVE.map(function (entry) {
-      var noteHTML =
-        includeNotes && entry.note
-          ? '<p class="archive-abstract">' + escapeHTML(entry.note) + "</p>"
-          : "";
-      var titleNode = entry.url
-        ? '<a href="' +
-          escapeHTML(entry.url) +
-          '" class="ledger-title-link" target="_blank" rel="noopener noreferrer">' +
-          escapeHTML(entry.title) +
-          "</a>"
-        : '<span class="ledger-title-static">' + escapeHTML(entry.title) + "</span>";
-      return (
-        '<li class="ledger-item">' +
-        '  <div class="ledger-row">' +
-        "    " +
-        titleNode +
-        '    <span class="ledger-meta">' +
-        escapeHTML(entry.year) +
-        "</span>" +
-        "  </div>" +
-        '  <p class="ledger-venue">' +
-        escapeHTML(entry.venue) +
-        "</p>" +
-        noteHTML +
-        "</li>"
-      );
-    }).join("");
-  }
-
-  function renderManifesto() {
-    document.title = "Zixuan Liang — Manifesto, Codex & Treatises";
-    setActiveNav("manifesto");
+  function renderHome() {
+    document.title = SITE.title || "Zixuan Liang";
+    setActiveNav("home");
 
     var epigraphHTML = SITE.epigraph
-      ? '<blockquote class="epigraph">' +
-        "  <p>" +
-        escapeHTML(SITE.epigraph) +
-        "</p>" +
-        "</blockquote>"
+      ? '<blockquote class="epigraph"><p>' + escapeHTML(SITE.epigraph) + "</p></blockquote>"
       : "";
 
-    var manifestoArr = SITE.manifesto || [];
-    var manifestoHTML = manifestoArr.length
-      ? '<section class="manifesto-prose" aria-label="Research manifesto">' +
-        manifestoArr
+    var introArr = SITE.intro || SITE.manifesto || [];
+    var introHTML = introArr.length
+      ? '<section class="manifesto-prose">' +
+        introArr
           .map(function (p) {
-            return "  <p>" + escapeHTML(p) + "</p>";
+            return "<p>" + escapeHTML(p) + "</p>";
           })
-          .join("\n") +
+          .join("") +
         "</section>"
       : "";
 
-    appEl.innerHTML =
-      epigraphHTML +
-      manifestoHTML +
-      '<section class="ledger-section" aria-labelledby="heading-treatises">' +
-      '  <h2 id="heading-treatises" class="section-heading">Section I — Treatises &amp; Working Notes</h2>' +
-      '  <ul class="ledger-list">' +
-      buildTreatiseListHTML(TREATISES, true, false) +
-      "  </ul>" +
-      "</section>" +
-      '<section class="ledger-section" aria-labelledby="heading-codex">' +
-      '  <h2 id="heading-codex" class="section-heading">Section II — Codex (REF · EPI · ACU)</h2>' +
-      '  <ul class="ledger-list">' +
-      buildTreatiseListHTML(CODEX_ENTRIES, true, true) +
-      "  </ul>" +
-      "</section>" +
-      '<section class="ledger-section" aria-labelledby="heading-archive">' +
-      '  <h2 id="heading-archive" class="section-heading">Section III — Formal Archive</h2>' +
-      '  <ul class="ledger-list">' +
-      buildArchiveListHTML(false) +
-      "  </ul>" +
-      "</section>";
+    var listHTML = buildEntryListHTML(ENTRIES);
+    var entriesSection = listHTML
+      ? '<section class="ledger-section"><ul class="ledger-list">' + listHTML + "</ul></section>"
+      : "";
 
+    appEl.innerHTML = epigraphHTML + introHTML + entriesSection;
     renderMath(appEl);
   }
 
-  function renderTreatisesIndex() {
-    document.title = "Treatises & Working Notes — Zixuan Liang";
-    setActiveNav("treatises");
+  function renderSeries(seriesKey) {
+    var title = SERIES_TITLES[seriesKey] || seriesKey;
+    document.title = title + " — " + (SITE.title || "Zixuan Liang");
+    setActiveNav(seriesKey.toLowerCase());
 
+    var filtered = ENTRIES.filter(function (item) {
+      return (item.series || "").toUpperCase() === seriesKey;
+    });
+
+    var listHTML = buildEntryListHTML(filtered);
     appEl.innerHTML =
-      '<a href="#/" class="return-link">&larr; Return to index</a>' +
+      '<a href="#/" class="return-link">&larr; Index</a>' +
       '<header class="page-intro">' +
-      '  <h1 class="page-title">Section I — Treatises &amp; Working Notes</h1>' +
-      '  <p class="page-lead">Long-form technical notes interrogating measurement validity, statistical identifiability, and geometric invariants in computational pathology.</p>' +
+      '  <h1 class="page-title">' +
+      escapeHTML(title) +
+      "</h1>" +
       "</header>" +
-      '<ul class="ledger-list">' +
-      buildTreatiseListHTML(TREATISES, true, false) +
-      "</ul>";
-
-    renderMath(appEl);
-  }
-
-  function renderCodexIndex(activeSeries) {
-    var seriesFilter = activeSeries || "ALL";
-    document.title = "Codex (REF · EPI · ACU) — Zixuan Liang";
-    setActiveNav("codex");
-
-    var filtered =
-      seriesFilter === "ALL"
-        ? CODEX_ENTRIES
-        : CODEX_ENTRIES.filter(function (item) {
-            return item.series === seriesFilter;
-          });
-
-    var tabs = [
-      { id: "ALL", label: "All Series" },
-      { id: "REF", label: "REF · 思想录" },
-      { id: "EPI", label: "EPI · 读书录" },
-      { id: "ACU", label: "ACU · 音乐录" }
-    ];
-
-    var filterHTML = tabs
-      .map(function (tab) {
-        var cls = tab.id === seriesFilter ? "series-tab is-active" : "series-tab";
-        return (
-          '<button type="button" class="' +
-          cls +
-          '" data-series="' +
-          tab.id +
-          '">' +
-          tab.label +
-          "</button>"
-        );
-      })
-      .join("");
-
-    appEl.innerHTML =
-      '<a href="#/" class="return-link">&larr; Return to index</a>' +
-      '<header class="page-intro">' +
-      '  <h1 class="page-title">Codex — Reflections, Epistemology &amp; Acoustics</h1>' +
-      '  <p class="page-lead">Non-chronological numbered ledger across philosophical axioms (REF), critical reading (EPI), and physical acoustics (ACU). No summaries, no TL;DR.</p>' +
-      "</header>" +
-      '<div class="series-filter" role="tablist" aria-label="Codex series filter">' +
-      filterHTML +
-      "</div>" +
-      '<ul class="ledger-list">' +
-      buildTreatiseListHTML(filtered, true, true) +
-      "</ul>";
-
-    var buttons = appEl.querySelectorAll(".series-tab");
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener("click", function (ev) {
-        renderCodexIndex(ev.currentTarget.getAttribute("data-series"));
-      });
-    }
+      (listHTML
+        ? '<ul class="ledger-list">' + listHTML + "</ul>"
+        : "");
 
     renderMath(appEl);
   }
 
   function renderLexicon() {
-    document.title = "Shibboleth Lexicon — Zixuan Liang";
+    document.title = "Lexicon — " + (SITE.title || "Zixuan Liang");
     setActiveNav("lexicon");
 
     var itemsHTML = LEXICON.length
-      ? LEXICON.map(function (entry) {
+      ? '<ul class="ledger-list">' +
+        LEXICON.map(function (entry) {
           return (
             '<li class="ledger-item">' +
             '  <div class="ledger-row">' +
             '    <span><span class="lexicon-term">' +
             escapeHTML(entry.term) +
-            '</span><span class="lexicon-alias">' +
-            escapeHTML(entry.alias) +
-            "</span></span>" +
+            '</span>' +
+            (entry.alias
+              ? '<span class="lexicon-alias">' + escapeHTML(entry.alias) + "</span>"
+              : "") +
+            "</span>" +
             '    <span class="ledger-code">' +
-            escapeHTML(entry.code) +
+            escapeHTML(entry.code || "") +
             "</span>" +
             "  </div>" +
-            '  <p class="lexicon-def">' +
-            escapeHTML(entry.definition) +
-            "</p>" +
+            (entry.definition
+              ? '<p class="lexicon-def">' + escapeHTML(entry.definition) + "</p>"
+              : "") +
             "</li>"
           );
-        }).join("")
-      : '<li class="ledger-item"><span class="ledger-meta">—</span></li>';
+        }).join("") +
+        "</ul>"
+      : "";
 
     appEl.innerHTML =
-      '<a href="#/" class="return-link">&larr; Return to index</a>' +
+      '<a href="#/" class="return-link">&larr; Index</a>' +
       '<header class="page-intro">' +
-      '  <h1 class="page-title">Lexicon — Shibboleth &amp; Cross-Domain Vocabulary</h1>' +
-      '  <p class="page-lead">Operational definitions transferring imaging, statistical, and acoustic invariants into epistemological coordinates.</p>' +
+      '  <h1 class="page-title">Lexicon</h1>' +
       "</header>" +
-      '<ul class="ledger-list">' +
-      itemsHTML +
-      "</ul>";
+      itemsHTML;
 
     renderMath(appEl);
   }
 
-  function renderTreatise(slug) {
-    var treatise = null;
+  function renderEntry(slug) {
+    var entry = null;
     for (var i = 0; i < ENTRIES.length; i++) {
       if (ENTRIES[i].slug === slug) {
-        treatise = ENTRIES[i];
+        entry = ENTRIES[i];
         break;
       }
     }
 
-    if (!treatise) {
+    if (!entry) {
       renderNotFound();
       return;
     }
 
-    document.title = treatise.title + " — Zixuan Liang";
-    setActiveNav((treatise.series || "TECH") === "TECH" ? "treatises" : "codex");
+    var series = (entry.series || "").toUpperCase();
+    document.title = entry.title + " — " + (SITE.title || "Zixuan Liang");
+    setActiveNav(series ? series.toLowerCase() : "home");
 
-    var subtitleHTML = treatise.subtitle
-      ? '    <p class="treatise-subtitle">' + escapeHTML(treatise.subtitle) + "</p>"
+    var kickerParts = [];
+    if (entry.code) kickerParts.push(entry.code);
+    if (entry.date) kickerParts.push(entry.date);
+    var kickerHTML = kickerParts.length
+      ? '<p class="treatise-kicker">' + escapeHTML(kickerParts.join(" · ")) + "</p>"
       : "";
 
-    var listeningHTML = treatise.listening
-      ? '<div class="listening-bar" aria-label="Recommended acoustic companion">' +
+    var subtitleHTML = entry.subtitle
+      ? '<p class="treatise-subtitle">' + escapeHTML(entry.subtitle) + "</p>"
+      : "";
+
+    var listeningHTML = entry.listening
+      ? '<div class="listening-bar" aria-label="Recommended Listening">' +
         '  <span class="listening-label">Recommended Listening</span>' +
         '  <span class="listening-track">' +
-        escapeHTML(treatise.listening) +
+        escapeHTML(entry.listening) +
         "</span>" +
         "</div>"
       : "";
 
-    var returnTarget =
-      (treatise.series || "TECH") === "TECH" ? "#/" : "#/codex";
-    var returnLabel =
-      (treatise.series || "TECH") === "TECH"
-        ? "&larr; Return to index"
-        : "&larr; Return to codex";
+    var backHash = SERIES_TITLES[series] ? "#/" + series.toLowerCase() : "#/";
 
     appEl.innerHTML =
       '<a href="' +
-      returnTarget +
-      '" class="return-link">' +
-      returnLabel +
-      "</a>" +
+      backHash +
+      '" class="return-link">&larr; Return</a>' +
       "<article>" +
       '  <header class="treatise-header">' +
-      '    <p class="treatise-kicker">' +
-      escapeHTML(treatise.number) +
-      " &middot; " +
-      escapeHTML(treatise.date) +
-      "</p>" +
+      kickerHTML +
       '    <h1 class="treatise-title">' +
-      escapeHTML(treatise.title) +
+      escapeHTML(entry.title) +
       "</h1>" +
       subtitleHTML +
-      '    <div class="treatise-byline">Zixuan Liang</div>' +
+      '    <div class="treatise-byline">' +
+      escapeHTML(SITE.title || "Zixuan Liang") +
+      "</div>" +
       "  </header>" +
       listeningHTML +
       '  <div class="treatise-body">' +
-      treatise.body +
+      entry.body +
       "  </div>" +
       '  <footer class="treatise-endmatter">' +
       '    <a href="' +
-      returnTarget +
-      '" class="return-link" style="margin-bottom:0;">' +
-      returnLabel +
-      "</a>" +
-      '    <span class="treatise-stamp">Filed ' +
-      escapeHTML(treatise.code || treatise.date) +
-      "</span>" +
+      backHash +
+      '" class="return-link" style="margin-bottom:0;">&larr; Return</a>' +
+      (entry.code || entry.date
+        ? '<span class="treatise-stamp">' + escapeHTML(entry.code || entry.date) + "</span>"
+        : "") +
       "  </footer>" +
       "</article>";
 
     renderMath(appEl);
   }
 
-  function renderArchive() {
-    document.title = "Formal Archive — Zixuan Liang";
-    setActiveNav("archive");
-
-    appEl.innerHTML =
-      '<a href="#/" class="return-link">&larr; Return to index</a>' +
-      '<header class="page-intro">' +
-      '  <h1 class="page-title">Formal Archive</h1>' +
-      '  <p class="page-lead">Chronological ledger of formal manuscripts and peer-reviewed publications.</p>' +
-      "</header>" +
-      '<ul class="ledger-list">' +
-      buildArchiveListHTML(true) +
-      "</ul>";
-
-    renderMath(appEl);
-  }
-
   function renderNotFound() {
-    document.title = "Entry Not Found — Zixuan Liang";
+    document.title = "404 — " + (SITE.title || "Zixuan Liang");
     setActiveNav("");
 
     appEl.innerHTML =
-      '<a href="#/" class="return-link">&larr; Return to index</a>' +
+      '<a href="#/" class="return-link">&larr; Index</a>' +
       '<header class="page-intro">' +
-      '  <h1 class="page-title">Entry Not Found</h1>' +
-      '  <p class="page-lead">The requested treatise or codex record does not exist in this ledger.</p>' +
+      '  <h1 class="page-title">Not Found</h1>' +
       "</header>";
   }
 
@@ -405,42 +260,32 @@
     var rawHash = window.location.hash || "#/";
     var path = rawHash.replace(/^#/, "");
     if (!path || path === "/") {
-      return { view: "manifesto" };
+      return { view: "home" };
     }
     var normalized = path.replace(/\/+$/, "");
-    if (normalized === "/treatises") {
-      return { view: "treatises" };
-    }
-    if (normalized === "/codex") {
-      return { view: "codex" };
-    }
-    if (normalized === "/lexicon") {
-      return { view: "lexicon" };
-    }
-    if (normalized === "/archive") {
-      return { view: "archive" };
+    if (normalized === "/ref") return { view: "series", series: "REF" };
+    if (normalized === "/epi") return { view: "series", series: "EPI" };
+    if (normalized === "/acu") return { view: "series", series: "ACU" };
+    if (normalized === "/lexicon") return { view: "lexicon" };
+    if (normalized.indexOf("/note/") === 0) {
+      return { view: "entry", slug: decodeURIComponent(normalized.slice("/note/".length)) };
     }
     if (normalized.indexOf("/treatise/") === 0) {
-      var slug = normalized.slice("/treatise/".length);
-      return { view: "treatise", slug: decodeURIComponent(slug) };
+      return { view: "entry", slug: decodeURIComponent(normalized.slice("/treatise/".length)) };
     }
     return { view: "not_found" };
   }
 
   function dispatchRoute() {
     var route = parseRoute();
-    if (route.view === "manifesto") {
-      renderManifesto();
-    } else if (route.view === "treatises") {
-      renderTreatisesIndex();
-    } else if (route.view === "codex") {
-      renderCodexIndex("ALL");
+    if (route.view === "home") {
+      renderHome();
+    } else if (route.view === "series") {
+      renderSeries(route.series);
     } else if (route.view === "lexicon") {
       renderLexicon();
-    } else if (route.view === "treatise") {
-      renderTreatise(route.slug);
-    } else if (route.view === "archive") {
-      renderArchive();
+    } else if (route.view === "entry") {
+      renderEntry(route.slug);
     } else {
       renderNotFound();
     }

@@ -14,10 +14,11 @@
         return;
       }
       if (
+        normalized.indexOf("/note/") === 0 ||
         normalized.indexOf("/treatise/") === 0 ||
-        normalized === "/archive" ||
-        normalized === "/treatises" ||
-        normalized === "/codex" ||
+        normalized === "/ref" ||
+        normalized === "/epi" ||
+        normalized === "/acu" ||
         normalized === "/lexicon"
       ) {
         window.location.replace("/#" + normalized);
