@@ -17,6 +17,7 @@ Write Markdown notes in `content/notes/*.md`, lexicon terms in
 from __future__ import annotations
 
 import datetime
+import hashlib
 import html
 import http.server
 import json
@@ -34,6 +35,7 @@ CONTENT_DIR = ROOT / "content"
 NOTES_DIR = CONTENT_DIR / "notes"
 LEXICON_FILE = CONTENT_DIR / "lexicon.json"
 SITE_FILE = CONTENT_DIR / "site.json"
+INDEX_FILE = ROOT / "index.html"
 OUTPUT_DATA_FILE = ROOT / "data.js"
 
 
@@ -324,6 +326,18 @@ def build_site() -> dict[str, Any]:
         + ";\n"
     )
     OUTPUT_DATA_FILE.write_text(js_content, encoding="utf-8")
+
+    # Bust GitHub Pages 10-minute browser cache for static assets on every build
+    if INDEX_FILE.exists():
+        data_ver = hashlib.sha1(js_content.encode("utf-8")).hexdigest()[:8]
+        styles_ver = hashlib.sha1((ROOT / "styles.css").read_bytes()).hexdigest()[:8]
+        app_ver = hashlib.sha1((ROOT / "app.js").read_bytes()).hexdigest()[:8]
+        idx_html = INDEX_FILE.read_text(encoding="utf-8")
+        idx_html = re.sub(r'href="styles\.css(?:\?v=[a-f0-9]+)?"', f'href="styles.css?v={styles_ver}"', idx_html)
+        idx_html = re.sub(r'src="data\.js(?:\?v=[a-f0-9]+)?"', f'src="data.js?v={data_ver}"', idx_html)
+        idx_html = re.sub(r'src="app\.js(?:\?v=[a-f0-9]+)?"', f'src="app.js?v={app_ver}"', idx_html)
+        INDEX_FILE.write_text(idx_html, encoding="utf-8")
+
     print(f"[build] Generated data.js ({len(entries)} entries, {len(lexicon)} lexicon terms).")
     return payload
 
