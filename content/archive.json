@@ -1,0 +1,18 @@
+[
+  {
+    "year": "2026",
+    "title": "Physics-Guided Neuron Segmentation in Multiplexed Immunofluorescence via Nematic Q-Tensor Representation",
+    "venue": "Manuscript, 2026",
+    "authors": "Zixuan Liang et al.",
+    "note": "Introduces a traceless nematic order tensor formulation and slide-calibrated intensity invariance for sparse, anisotropic axonal segmentation in whole-slide mIF pathology.",
+    "url": ""
+  },
+  {
+    "year": "2024",
+    "title": "A Dual-Branch Self-Supervised Learning Framework for Histopathology Representation",
+    "venue": "IEEE International Conference on Bioinformatics and Biomedicine (IEEE BIBM), 2024",
+    "authors": "Zixuan Liang et al.",
+    "note": "Proposes a dual-branch self-supervised objective decoupling local cellular morphology from global tissue architecture for label-efficient computational pathology.",
+    "url": ""
+  }
+]
