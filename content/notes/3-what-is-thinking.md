@@ -4,7 +4,7 @@ series: REF
 code: 3
 date: ""
 order: 3
-title: "What is thinking"
+title: "What is thinking?"
 subtitle: ""
 summary: ""
 ---

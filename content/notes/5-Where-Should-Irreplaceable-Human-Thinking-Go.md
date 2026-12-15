@@ -1,5 +1,5 @@
 ---
-slug: 3-thinking
+slug: 5-irreplaceable human thinking
 series: REF
 code: 5
 date: ""
