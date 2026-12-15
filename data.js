@@ -32,6 +32,17 @@ window.SITE_DATA = {
       "summary": "",
       "listening": "",
       "body": "<h2>1</h2>\n\n<p>I think making money is easy, but saving money is hard. The way to become wealthy is to control your desires.</p>\n\n<p>The operation of the market requires purchasing power. Capitalists want to see you consume, so they market through various channels. MCN companies hype songs according to the seasons, milk tea shops hype seasonal specials, and electronic device manufacturers hype new products — such examples are countless.</p>\n\n<p>In other words, if you have 100 yuan in your hand, you'll be pitched all kinds of novel milk teas, coffees, or desserts; if you have 1,000 yuan, you'll be pitched various cosmetics and perfumes; if you have 10,000 yuan, you'll be pitched the latest laptops and phones; if you have 100,000 yuan, you'll be pitched cars; and if you have 1,000,000 yuan, you'll be pitched plenty of houses and some startup projects.</p>\n\n<p>But are you really dissatisfied with ordinary desserts, ordinary cosmetics, ordinary phones, ordinary cars, and ordinary houses? To promote products to different classes, companies usually adopt tiered categories and tiered pricing. Pursuing \"the best\" endlessly has no end — especially consumer goods beyond your means, which are never worth it. Therefore, you should restrain your desires, understand what is a genuine necessity and what is not, and cut down on unnecessary consumption — only then can you save money.</p>"
+    },
+    {
+      "slug": "3-thinking",
+      "series": "REF",
+      "code": "3",
+      "date": "",
+      "title": "What is thinking",
+      "subtitle": "",
+      "summary": "",
+      "listening": "",
+      "body": "<h2>1</h2>\n\n<p>The essence of thinking is logic — for example, 0×1=0 and 0+1=1. Take the training of large models as an example: common tasks are programming tests and math tests. Code execution relies on machine instructions, which are basic CPU logical operations; mathematics can be formalized in Lean, and at the bottom it is likewise logical operations.</p>\n\n<p>And language is the carrier of thought — the same thought can be expressed through different languages.</p>"
     }
   ],
   "lexicon": []
