@@ -2,8 +2,8 @@
   "title": "Zixuan Liang",
   "epigraph": "“Biological systems do not yield to benchmarks optimized in a vacuum; they yield only to physical invariants and unsparing verification.”",
   "manifesto": [
-    "This site serves as a permanent ledger of research notes, formal derivations, and methodological critiques across computational pathology, statistical inference, and biological representation learning. Rather than cataloging incremental benchmark gains, these entries examine where learning-based estimators violate the physical, optical, and geometric laws of the specimens they purport to measure.",
-    "Current inquiries focus on two recurring failure modes in quantitative tissue imaging: the identifiability and auditability of ground-truth-free autofluorescence removal in multiplexed immunofluorescence (mIF) whole-slide images, and the coupled pathologies of variance amplification and topological distortion in sparse, elongated neuron segmentation under thin histological sectioning."
+    "如何在高维噪声与平庸表象中，打捞出真实的底层结构？This site serves as a permanent ledger across one invariant problem: whether stripping broadband tissue autofluorescence and microtome fragmentation from multiplexed immunofluorescence (mIF) whole-slide images, tracing dataflow through leaky software abstractions, or preserving unassimilated perception through philosophy, reading, and physical acoustics.",
+    "Rather than chronological blogging or benchmark chasing, all entries are indexed into an archival codex—joining formal mathematical critiques of ground-truth-free spectral unmixing and sparse elongated neuron segmentation with numbered propositions across Reflections (REF), Epistemology (EPI), and Acoustics (ACU)."
   ],
   "footer": {
     "github": "https://github.com/XUANZERA",

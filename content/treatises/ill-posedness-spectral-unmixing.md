@@ -1,6 +1,8 @@
 ---
 slug: ill-posedness-spectral-unmixing
-number: Treatise I
+series: TECH
+code: TECH-001
+number: Treatise I · TECH-001
 date: Dec 2026
 order: 1
 title: On the Ill-Posedness of Ground-Truth-Free Spectral Unmixing

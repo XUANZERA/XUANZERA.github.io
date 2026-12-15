@@ -1,6 +1,8 @@
 ---
 slug: topology-under-sectioning
-number: Treatise II
+series: TECH
+code: TECH-002
+number: Treatise II · TECH-002
 date: Nov 2026
 order: 2
 title: "Topology Under Sectioning: Auditing Sparse Tubular Segmentation"

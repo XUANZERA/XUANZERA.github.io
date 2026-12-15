@@ -72,7 +72,8 @@ body {
 .site-nav {
   display: flex;
   align-items: baseline;
-  gap: 1.4rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
 }
 
 .nav-link {
@@ -191,6 +192,21 @@ a:focus-visible {
   column-gap: 1.5rem;
 }
 
+.ledger-row-codex {
+  display: grid;
+  grid-template-columns: 4.8rem 1fr auto;
+  align-items: baseline;
+  column-gap: 0.9rem;
+}
+
+.ledger-code {
+  font-size: 0.79rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .ledger-title-link {
   font-size: 1.03rem;
   font-weight: 450;
@@ -283,6 +299,137 @@ a:focus-visible {
 .treatise-byline {
   font-size: 0.84rem;
   color: var(--muted);
+}
+
+/* Recommended Listening / Acoustic Companion */
+.listening-bar {
+  margin: -0.9rem 0 2.2rem;
+  padding: 0.75rem 0 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.listening-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.listening-track {
+  font-size: 0.87rem;
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+/* Tractatus-style decimal proposition numbering */
+.axiom-para {
+  position: relative;
+}
+
+.axiom-num {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-right: 0.65rem;
+  user-select: all;
+}
+
+/* Gwern-style Margin Sidenotes */
+.sidenote-toggle {
+  display: none;
+}
+
+.sidenote-ref {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.76em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.08em;
+  padding: 0 0.12em;
+  text-decoration: none;
+}
+
+.sidenote {
+  float: right;
+  clear: right;
+  margin-right: -252px;
+  width: 216px;
+  margin-top: 0.2rem;
+  margin-bottom: 1rem;
+  font-size: 0.77rem;
+  line-height: 1.56;
+  color: var(--muted);
+  text-align: left;
+  position: relative;
+}
+
+.sidenote-num {
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.3rem;
+}
+
+/* Lexicon entries */
+.lexicon-term {
+  font-size: 1.04rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.lexicon-alias {
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-left: 0.55rem;
+}
+
+.lexicon-def {
+  margin: 0.45rem 0 0;
+  font-size: 0.93rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+/* Codex series filter bar */
+.series-filter {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  margin-bottom: 1.65rem;
+}
+
+.series-tab {
+  font-family: inherit;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 0.14rem;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.series-tab:hover,
+.series-tab.is-active {
+  color: var(--ink);
+}
+
+.series-tab.is-active {
+  border-bottom-color: var(--ink);
+}
+
+.series-tab:hover {
+  color: var(--accent);
 }
 
 .treatise-body h2 {
@@ -439,6 +586,22 @@ a:focus-visible {
 }
 
 /* Responsive adjustments */
+@media (max-width: 1220px) {
+  .sidenote {
+    float: none;
+    display: none;
+    width: auto;
+    margin: 0.7rem 0 1.15rem;
+    padding: 0.5rem 0 0.5rem 1rem;
+    border-left: 1.5px solid var(--rule);
+    font-size: 0.84rem;
+  }
+
+  .sidenote-toggle:checked + .sidenote {
+    display: block;
+  }
+}
+
 @media (max-width: 600px) {
   html {
     font-size: 17.25px;
@@ -455,7 +618,8 @@ a:focus-visible {
     margin-bottom: 2.3rem;
   }
 
-  .ledger-row {
+  .ledger-row,
+  .ledger-row-codex {
     grid-template-columns: 1fr;
     row-gap: 0.2rem;
   }

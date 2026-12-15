@@ -13,7 +13,13 @@
         window.location.replace("/#/");
         return;
       }
-      if (normalized.indexOf("/treatise/") === 0 || normalized === "/archive" || normalized === "/treatises") {
+      if (
+        normalized.indexOf("/treatise/") === 0 ||
+        normalized === "/archive" ||
+        normalized === "/treatises" ||
+        normalized === "/codex" ||
+        normalized === "/lexicon"
+      ) {
         window.location.replace("/#" + normalized);
       } else {
         window.location.replace("/#/");
