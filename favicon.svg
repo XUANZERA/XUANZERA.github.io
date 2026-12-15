@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Z">
+  <style>
+    .z-mark {
+      fill: #191918;
+    }
+    @media (prefers-color-scheme: dark) {
+      .z-mark {
+        fill: #FAF9F5;
+      }
+    }
+  </style>
+  <path class="z-mark" d="M 13 10 L 51 10 L 51 15 L 22 49 L 45 49 L 48 41 L 51 41 L 51 54 L 13 54 L 13 49 L 42 15 L 19 15 L 16 23 L 13 23 Z"/>
+</svg>
