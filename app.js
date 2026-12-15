@@ -54,6 +54,9 @@
   }
 
   function buildTreatiseListHTML(list, includeSummaries, useCodexCode) {
+    if (!list || !list.length) {
+      return '<li class="ledger-item"><span class="ledger-meta">—</span></li>';
+    }
     return list
       .map(function (t) {
         var summaryHTML =
@@ -100,6 +103,9 @@
   }
 
   function buildArchiveListHTML(includeNotes) {
+    if (!ARCHIVE || !ARCHIVE.length) {
+      return '<li class="ledger-item"><span class="ledger-meta">—</span></li>';
+    }
     return ARCHIVE.map(function (entry) {
       var noteHTML =
         includeNotes && entry.note
@@ -134,24 +140,28 @@
     document.title = "Zixuan Liang — Manifesto, Codex & Treatises";
     setActiveNav("manifesto");
 
-    var epigraph =
-      SITE.epigraph ||
-      "“Biological systems do not yield to benchmarks optimized in a vacuum; they yield only to physical invariants and unsparing verification.”";
-    var paragraphs = (SITE.manifesto || [])
-      .map(function (p) {
-        return "  <p>" + escapeHTML(p) + "</p>";
-      })
-      .join("\n");
+    var epigraphHTML = SITE.epigraph
+      ? '<blockquote class="epigraph">' +
+        "  <p>" +
+        escapeHTML(SITE.epigraph) +
+        "</p>" +
+        "</blockquote>"
+      : "";
+
+    var manifestoArr = SITE.manifesto || [];
+    var manifestoHTML = manifestoArr.length
+      ? '<section class="manifesto-prose" aria-label="Research manifesto">' +
+        manifestoArr
+          .map(function (p) {
+            return "  <p>" + escapeHTML(p) + "</p>";
+          })
+          .join("\n") +
+        "</section>"
+      : "";
 
     appEl.innerHTML =
-      '<blockquote class="epigraph">' +
-      "  <p>" +
-      escapeHTML(epigraph) +
-      "</p>" +
-      "</blockquote>" +
-      '<section class="manifesto-prose" aria-label="Research manifesto">' +
-      paragraphs +
-      "</section>" +
+      epigraphHTML +
+      manifestoHTML +
       '<section class="ledger-section" aria-labelledby="heading-treatises">' +
       '  <h2 id="heading-treatises" class="section-heading">Section I — Treatises &amp; Working Notes</h2>' +
       '  <ul class="ledger-list">' +
@@ -252,25 +262,27 @@
     document.title = "Shibboleth Lexicon — Zixuan Liang";
     setActiveNav("lexicon");
 
-    var itemsHTML = LEXICON.map(function (entry) {
-      return (
-        '<li class="ledger-item">' +
-        '  <div class="ledger-row">' +
-        '    <span><span class="lexicon-term">' +
-        escapeHTML(entry.term) +
-        '</span><span class="lexicon-alias">' +
-        escapeHTML(entry.alias) +
-        "</span></span>" +
-        '    <span class="ledger-code">' +
-        escapeHTML(entry.code) +
-        "</span>" +
-        "  </div>" +
-        '  <p class="lexicon-def">' +
-        escapeHTML(entry.definition) +
-        "</p>" +
-        "</li>"
-      );
-    }).join("");
+    var itemsHTML = LEXICON.length
+      ? LEXICON.map(function (entry) {
+          return (
+            '<li class="ledger-item">' +
+            '  <div class="ledger-row">' +
+            '    <span><span class="lexicon-term">' +
+            escapeHTML(entry.term) +
+            '</span><span class="lexicon-alias">' +
+            escapeHTML(entry.alias) +
+            "</span></span>" +
+            '    <span class="ledger-code">' +
+            escapeHTML(entry.code) +
+            "</span>" +
+            "  </div>" +
+            '  <p class="lexicon-def">' +
+            escapeHTML(entry.definition) +
+            "</p>" +
+            "</li>"
+          );
+        }).join("")
+      : '<li class="ledger-item"><span class="ledger-meta">—</span></li>';
 
     appEl.innerHTML =
       '<a href="#/" class="return-link">&larr; Return to index</a>' +

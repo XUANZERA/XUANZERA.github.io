@@ -1,10 +1,7 @@
 {
   "title": "Zixuan Liang",
-  "epigraph": "“Biological systems do not yield to benchmarks optimized in a vacuum; they yield only to physical invariants and unsparing verification.”",
-  "manifesto": [
-    "如何在高维噪声与平庸表象中，打捞出真实的底层结构？This site serves as a permanent ledger across one invariant problem: whether stripping broadband tissue autofluorescence and microtome fragmentation from multiplexed immunofluorescence (mIF) whole-slide images, tracing dataflow through leaky software abstractions, or preserving unassimilated perception through philosophy, reading, and physical acoustics.",
-    "Rather than chronological blogging or benchmark chasing, all entries are indexed into an archival codex—joining formal mathematical critiques of ground-truth-free spectral unmixing and sparse elongated neuron segmentation with numbered propositions across Reflections (REF), Epistemology (EPI), and Acoustics (ACU)."
-  ],
+  "epigraph": "",
+  "manifesto": [],
   "footer": {
     "github": "https://github.com/XUANZERA",
     "email": "718236925@qq.com",
