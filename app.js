@@ -7,9 +7,9 @@
   var LEXICON = data.lexicon || [];
 
   var SERIES_TITLES = {
-    REF: "REF · 思想录",
-    EPI: "EPI · 读书录",
-    ACU: "ACU · 音乐录"
+    REF: "Thoughts",
+    EPI: "Research",
+    ACU: "Acoustics"
   };
 
   var appEl = document.getElementById("app");
